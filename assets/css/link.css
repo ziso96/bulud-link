@@ -1,0 +1,105 @@
+/* ./bulud Li.nk. The base interface comes from qr.css (same design language); this file holds Li.nk's colour and its own elements */
+:root { --qa: #f43f5e; --qa-soft: color-mix(in srgb, #f43f5e 13%, transparent); --qa-text: color-mix(in srgb, #f43f5e 75%, var(--text)); }
+
+/* Shortening form */
+.lk-create { margin-bottom: 18px; }
+.lk-url-row { display: flex; gap: 10px; }
+.lk-url { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--surface-2); cursor: text; }
+.lk-url:focus-within { border-color: var(--qa); box-shadow: 0 0 0 4px var(--qa-soft); }
+.lk-url svg { width: 20px; height: 20px; color: var(--qa); flex: none; }
+.lk-url input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: 500 16px Inter, system-ui, sans-serif; }
+.lk-go { height: 52px; padding: 0 26px; font-size: 15px; border-radius: 14px; }
+.lk-opts { margin-top: 14px; }
+.qr-field small { font-weight: 500; opacity: .8; }
+.lk-alias { display: flex; align-items: center; min-height: 40px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); overflow: hidden; }
+.lk-alias:focus-within { border-color: var(--qa); box-shadow: 0 0 0 3px var(--qa-soft); }
+.lk-alias em { flex: 0 1 auto; min-width: 0; padding: 0 2px 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font: 500 13.5px Inter, system-ui, sans-serif; font-style: normal; }
+.lk-alias input { flex: 1 0 90px; min-width: 90px; height: 38px; padding: 0 12px 0 0; border: 0; outline: 0; background: none; color: var(--text); font: 600 14px Inter, system-ui, sans-serif; }
+.lk-alias-msg { display: inline-flex; align-items: center; gap: 5px; min-height: 16px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.lk-alias-msg svg { width: 13px; height: 13px; }
+.lk-alias-msg.is-ok { color: var(--success); }
+.lk-alias-msg.is-bad { color: var(--danger); }
+.lk-more { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.lk-more summary { cursor: pointer; color: var(--qa-text); font-size: 13.5px; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.lk-more summary::-webkit-details-marker { display: none; }
+.lk-more summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--qa-soft); font-weight: 800; }
+.lk-more[open] summary::before { content: "−"; }
+.lk-more[open] summary { margin-bottom: 14px; }
+.lk-utm { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lk-utm code { padding: 0 5px; border-radius: 5px; background: var(--surface-2); font-size: 11px; font-weight: 500; }
+.lk-utm-prev { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font: 12px/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; color: var(--muted); }
+.lk-utm-prev b { font-family: Inter, system-ui, sans-serif; color: var(--text); }
+.lk-result { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--success) 40%, var(--border)); border-radius: 14px; background: color-mix(in srgb, var(--success) 8%, var(--surface)); animation: qr-pop .2s ease; }
+.lk-result > svg { width: 26px; height: 26px; color: var(--success); flex: none; }
+.lk-result div { flex: 1; min-width: 0; display: grid; }
+.lk-result small { color: var(--muted); font-size: 12px; }
+.lk-result a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--qa-text); font-size: 17px; font-weight: 700; text-decoration: none; }
+
+/* List */
+.lk-list-head .lk-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.lk-list-head .qr-search { flex: 1; min-width: 200px; width: auto; }
+.lk-list-head .qr-listbar { position: static; margin: 0 0 12px; }
+.lk-list { display: grid; gap: 10px; }
+.lk-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 14px 14px 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); transition: border-color .12s, box-shadow .12s; }
+.lk-row:hover { box-shadow: var(--shadow); }
+.lk-row.is-sel { border-color: var(--qa); box-shadow: 0 0 0 1px var(--qa); }
+.lk-row.is-off .lk-short a { color: var(--muted); }
+.lk-cb input { appearance: none; -webkit-appearance: none; display: block; width: 19px; height: 19px; margin: 0; border: 1.5px solid color-mix(in srgb, var(--muted) 80%, transparent); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.lk-cb input:checked { border-color: var(--qa); background: var(--qa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.lk-main { display: grid; gap: 3px; min-width: 0; }
+.lk-short { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.lk-short a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--qa-text); font-size: 15px; font-weight: 700; text-decoration: none; }
+.lk-short a:hover { text-decoration: underline; }
+.lk-short .qr-mini { width: 28px; height: 28px; flex: none; }
+.lk-short .qr-mini svg { width: 15px; height: 15px; }
+.lk-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.lk-target { display: flex; align-items: center; gap: 5px; min-width: 0; color: var(--muted); font-size: 12.5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lk-target svg { width: 12px; height: 12px; flex: none; }
+.lk-date { color: var(--muted); font-size: 11.5px; align-self: center; }
+.lk-clicks { display: grid; justify-items: center; min-width: 56px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; cursor: pointer; }
+.lk-clicks:hover { background: var(--qa-soft); }
+.lk-clicks b { font-size: 20px; line-height: 1.1; }
+.lk-clicks span { color: var(--muted); font-size: 11px; }
+.lk-acts { display: flex; gap: 2px; }
+.qr-badge svg { width: 11px; height: 11px; }
+
+/* Dialoq */
+.lk-dlg { width: min(520px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.lk-dlg-err { margin: 0; color: var(--danger) !important; font-weight: 600; }
+.lk-edit { gap: 12px; }
+
+/* Statistics */
+.lk-stat-meta { display: grid; gap: 12px; margin-bottom: 16px; }
+.lk-target-link { overflow-wrap: anywhere; color: var(--text); font-size: 13px; }
+
+/* Bulk */
+.lk-bulk { display: grid; gap: 8px; max-height: 60vh; overflow-y: auto; scrollbar-width: thin; }
+.lk-brow { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 11px; }
+.lk-brow > svg { width: 18px; height: 18px; }
+.lk-brow.is-ok > svg { color: var(--success); }
+.lk-brow.is-bad { border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+.lk-brow.is-bad > svg, .lk-brow.is-bad b { color: var(--danger); }
+.lk-brow div { display: grid; min-width: 0; }
+.lk-brow b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.lk-brow b a { color: var(--qa-text); text-decoration: none; }
+.lk-brow small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
+
+@media (max-width: 900px) {
+    .lk-url-row { flex-direction: column; }
+    .lk-url { flex: none; }   /* in a column, flex: 1 squeezed the height */
+    .lk-go { width: 100%; }
+    .lk-utm { grid-template-columns: 1fr; }
+    .lk-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
+    .lk-acts { grid-column: 2 / -1; justify-content: flex-end; margin-top: -4px; }
+}
+
+/* Bulk form: spacing between elements (so the button does not touch the field above) */
+.lk-bform { display: grid; gap: 14px; }
+.lk-bform .lk-more { margin-top: 0; }
+.lk-more[open] .lk-utm { margin-bottom: 4px; }
+:root { --date-accent: #f43f5e; }
+.lk-alias-msg:empty { display: none; }
+/* Shortening form: the Title field next to it must not shift when "available / taken" appears; fields align to the top
+   and the message's space is reserved in advance (nothing moves when it appears or disappears) */
+.lk-opts > .qr-field.is-half { align-content: start; }
+.lk-create .lk-alias-msg:empty { display: inline-flex; }
