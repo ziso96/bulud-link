@@ -14,7 +14,8 @@
     const date = iso => { const d = new Date(iso); return `${day(d)} ${d.getFullYear()}`; };
     const when = iso => { const d = new Date(iso); return `${date(iso)}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
     const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-    const lower = s => String(s || '').toLocaleLowerCase('az');
+    // For search: I, İ, ı and i count as the same letter, so "INVOICE" finds "invoice"
+    const lower = s => String(s || '').replace(/[Iİı]/g, 'i').toLowerCase();
     const I = {
         plus: svg('<path d="M12 5v14M5 12h14"/>'), x: svg('<path d="M6 6l12 12M18 6 6 18"/>'), check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
         copy: svg('<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'),
@@ -193,7 +194,7 @@
                 </div>
                 <div class="qr-fields lk-opts">
                     <label class="qr-field is-half"><span>Custom name <small>(optional)</small></span>
-                        <span class="lk-alias"><em title="${esc(shortBase)}">${esc(basePrefix())}</em><input name="alias" id="cAlias" placeholder="menyu" maxlength="40" spellcheck="false"></span>
+                        <span class="lk-alias"><em title="${esc(shortBase)}">${esc(basePrefix())}</em><input name="alias" id="cAlias" placeholder="menu" maxlength="40" spellcheck="false"></span>
                         <small class="lk-alias-msg" id="cAliasMsg"></small></label>
                     <label class="qr-field is-half"><span>Title <small>(only you see it)</small></span><input class="qr-input" name="title" maxlength="200" placeholder="e.g. Summer campaign"></label>
                 </div>
@@ -226,7 +227,7 @@
                 <div class="lk-tools msearch-host"><label class="qr-search" data-msearch>${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}<input type="search" id="lSearch" placeholder="Search links…" value="${esc(query)}"></label>
                     <div class="qr-seg">${[['all', 'All'], ['active', 'Active'], ['off', 'Inactive'], ['lock', 'Protected']].map(([k, l]) => `<button type="button" class="${filter === k ? 'is-on' : ''}" data-filter="${k}">${l}</button>`).join('')}</div></div>
                 <div class="qr-listbar${n ? ' is-sel' : ''}"><label class="qr-checkall"><input type="checkbox" id="lAll"${list.length && visSel === list.length ? ' checked' : ''}><span>${n ? `${n} links selected` : `Select all · ${list.length} link`}</span></label>
-                    ${n ? `<div class="qr-selacts"><button type="button" class="qr-btn" data-b="copy">${I.copy}<span>Copy</span></button><button type="button" class="qr-btn" data-b="csv">${I.down}<span>CSV</span></button><button type="button" class="qr-btn is-danger-o" data-b="del">${I.trash}<span>Sil</span></button><button type="button" class="qr-mini" data-b="clear" title="Clear selection">${I.x}</button></div>` : ''}</div>`;
+                    ${n ? `<div class="qr-selacts"><button type="button" class="qr-btn" data-b="copy">${I.copy}<span>Copy</span></button><button type="button" class="qr-btn" data-b="csv">${I.down}<span>CSV</span></button><button type="button" class="qr-btn is-danger-o" data-b="del">${I.trash}<span>Delete</span></button><button type="button" class="qr-mini" data-b="clear" title="Clear selection">${I.x}</button></div>` : ''}</div>`;
             const all = $('lAll');
             if (all) all.indeterminate = visSel > 0 && visSel < list.length;
             const s = $('lSearch');

@@ -28,7 +28,7 @@ function link_page(string $title, string $text, string $icon = 'info', string $e
     ];
     ?>
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en">
 <head>
     <?php require __DIR__ . '/includes/head.php'; ?>
     <meta name="robots" content="noindex">

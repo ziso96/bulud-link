@@ -12,8 +12,6 @@ This is the **Li.nk** module of [./bulud](https://bulud.site), taken out as a st
 |---|---|---|
 | ![Statistics](docs/stats.png) | ![Password page](docs/password.png) | ![Dark theme](docs/screenshot-dark.png) |
 
-> The interface is in Azerbaijani, the language of the platform it was built for.
-
 ## Demo account
 
 | | |

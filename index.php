@@ -7,7 +7,7 @@ $usage = usage_json((int) $user['id']);
 $ico = fn(string $d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $d . '</svg>';
 ?>
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en">
 <head>
     <?php require __DIR__ . '/includes/head.php'; ?>
     <title>Li.nk — <?= e(APP_NAME) ?></title>
@@ -20,7 +20,7 @@ $ico = fn(string $d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 <body>
 <div class="qr-app lk-app" id="app">
     <header class="qr-top anim-down">
-        <button type="button" class="qr-icon qr-menu-btn" id="menuBtn" aria-label="Menyu"><?= $ico('<path d="M4 6h16M4 12h16M4 18h16"/>') ?></button>
+        <button type="button" class="qr-icon qr-menu-btn" id="menuBtn" aria-label="Menu"><?= $ico('<path d="M4 6h16M4 12h16M4 18h16"/>') ?></button>
         <a href="<?= url() ?>" class="mod-brand" title="My links">
             <svg class="brand-logo logo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             <?= brand_name() ?> <small class="mod-brand-tag">Li.nk</small>
