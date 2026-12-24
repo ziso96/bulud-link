@@ -7,7 +7,7 @@ require __DIR__ . '/lib.php';
 $api = fn(array $form, string $csrf) => T::json('POST', 'api/links.php', $form, $csrf);
 $UA_PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1';
 
-T::start();
+T::start(demo: true);
 try {
     echo "Access\n";
     T::eq(401, T::json('GET', 'api/links.php?action=state')['_status'], 'API answers 401 without a session');
@@ -121,6 +121,22 @@ try {
     $d = $api(['action' => 'delete', 'ids' => json_encode([$own['link']['id']])], $m[1]);
     T::ok($d['deleted'] === 1 && count(T::json('GET', 'api/links.php?action=state')['links']) === $before - 1, 'owner deletes a link');
     T::eq(0, (int) $db->query('SELECT COUNT(*) FROM link_clicks WHERE link_id = ' . (int) $own['link']['id'])->fetchColumn(), 'its clicks go with it');
+
+    echo "Demo account is off by default\n";
+    T::stop();
+    T::forget();
+    T::start();
+    [, , $page] = T::http('GET', 'login.php');
+    T::ok(!str_contains($page, 'demo@link.test') && !str_contains($page, 'demo-password'), 'a new installation does not offer the demo account');
+    $pdo = new PDO('sqlite:' . T::$db);
+    T::eq(0, (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn(), 'and does not create it');
+    $pdo->prepare('INSERT INTO users (name, email, password_hash, created_at) VALUES (?, ?, ?, ?)')
+        ->execute(['Demo User', 'demo@link.test', password_hash('demo-password', PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
+    $pdo = null;
+    [, , $page] = T::http('GET', 'login.php');
+    preg_match('/name="_csrf" value="([^"]+)"/', $page, $m);
+    [$s, , $body] = T::http('POST', 'login.php', ['_csrf' => $m[1], 'm' => 'login', 'email' => 'demo@link.test', 'password' => 'demo-password']);
+    T::ok($s === 200 && str_contains($body, 'Wrong email or password'), 'a demo account left in an older database cannot sign in');
 } catch (Throwable $e) {
     T::ok(false, 'unexpected: ' . $e->getMessage());
 }

@@ -20,7 +20,7 @@ This is the **Li.nk** module of [./bulud](https://bulud.site), taken out as a st
 | Password | `demo-password` |
 | Protected demo link | `/l/vue-guide`, link password `demo1234` |
 
-The demo account is created with a new database (six links and about a month of clicks) and shown on the sign-in page, with a one-click **"Sign in with the demo account"** button. Set `'demo' => false` in `config.php` for a real installation.
+The demo account is **off by default**, because its password is public. To try it, set `'demo' => true` in `config.php` (copy `config.example.php`) or the environment variable `APP_DEMO=1` before the first run. It is then created with a new database (six links and about a month of clicks) and shown on the sign-in page, with a one-click **"Sign in with the demo account"** button. Leave it off for a real installation.
 
 The app has **its own accounts** (the `users` table in its SQLite database): it is not connected to bulud.site or any other sign-in.
 
@@ -66,7 +66,7 @@ cd bulud-link
 php -S localhost:8000 router.php
 ```
 
-Open http://localhost:8000 and sign in with the demo account, or create your own. Short links look like `http://localhost:8000/l/{code}`.
+Open http://localhost:8000 and create your account (or turn on the demo account, see above). Short links look like `http://localhost:8000/l/{code}`.
 
 For fuller charts, add another month of random clicks to the demo links:
 

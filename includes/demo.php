@@ -1,6 +1,6 @@
 <?php
-// Demo account, created automatically with a new database (config 'demo' => false turns it off):
-// a few short links (one with a password, one paused) and about a month of clicks for the statistics.
+// Demo account, created with a new database only when config 'demo' is true (or APP_DEMO=1). Off by default: its password is public.
+// It has a few short links (one with a password, one paused) and about a month of clicks for the statistics.
 
 const DEMO_ACCOUNT = [
     'name'     => 'Demo User',
